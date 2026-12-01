@@ -1,0 +1,33 @@
+{
+  "info":{"name":"Bank Microservices","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable":[{"key":"client_url", "value": "http://localhost:8001"}, {"key": "account_url", "value":"http://localhost:8000"}],
+  "item": [
+    {"name": "Clients", "item": [
+      {"name": "Create client", "request": {"method": "POST", "header":[{"key": "Content-Type", "value": "application/json"}], "url": "{{client_url}}/api/clients", "body":{"mode": "raw", "raw": "{\"dni\": \"1712345678\", \"name\": \"Jose\", \"password\": \"1234\", \"gender\": \"M\", \"age\": 30, \"address\": \"Guayaquil\", \"phone\": \"092312221\", \"active\": true}"}}},
+      {"name": "Get all clients", "request": {"method": "GET", "header": [], "url": "{{client_url}}/api/clients"}},
+      {"name": "Get client by id", "request": {"method": "GET", "header": [], "url": "{{client_url}}/api/clients/1"}},
+      {"name": "Update client", "request": {"method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "{{client_url}}/api/clients/1", "body": {"mode": "raw", "raw": "{\"dni\": \"1712345678\", \"name\": \"Jose\", \"password\": \"1234\", \"gender\": \"M\", \"age\": 30, \"address\": \"Guayaquil\", \"phone\": \"092312221\", \"active\": true}"}}},
+      {"name": "Desactive client", "request": {"method": "PATCH", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "{{client_url}}/api/clients/1", "body": {"mode": "raw", "raw":"{\"active\": false}"}}},
+      {"name": "Delete client", "request": {"method": "DELETE", "header": [], "url": "{{client_url}}/api/clients/1"}}
+    ]},
+    {"name": "Accounts", "item":[
+      {"name": "Create account", "request": {"method": "POST", "header": [{"key":"Content-Type", "value":"application/json"}], "url": "{{account_url}}/api/accounts", "body":{"mode": "raw", "raw": "{\"number\": \"478758\", \"type\": \"Ahorros\", \"initialAmount\": 2000, \"active\": true, \"clienteId\": 1}"}}},
+      {"name": "Get all accounts", "request": {"method": "GET", "header": [], "url": "{{account_url}}/api/accounts"}},
+      {"name": "Get account by id", "request": {"method": "GET", "header": [], "url": "{{account_url}}/api/accounts/1"}},
+      {"name": "Update account", "request": {"method": "PUT", "header": [{"key":"Content-Type", "value":"application/json"}], "url": "{{account_url}}/api/accounts/1", "body":{"mode": "raw", "raw": "{\"number\": \"478758\", \"type\": \"Ahorros\", \"initialAmount\": 2000, \"active\": true, \"clienteId\": 1}"}}},
+      {"name": "Desactive account", "request": {"method": "PATCH", "header": [{"key":"Content-Type", "value":"application/json"}], "url": "{{account_url}}/api/accounts/1", "body":{"mode":"raw", "raw":"{\"active\": false}"}}},
+      {"name": "Delete account", "request": {"method": "DELETE", "header": [], "url": "{{account_url}}/api/accounts/1"}}
+    ]},
+    {"name": "Transactions", "item":[
+      {"name": "Deposit", "request": {"method": "POST", "header": [{"key":"Content-Type", "value":"application/json"}], "url": "{{account_url}}/api/transactions", "body":{"mode": "raw", "raw": "{\"accountId\": 1, \"amount\": 600}"}}},
+      {"name": "Withdrawal", "request": {"method": "POST", "header": [{"key":"Content-Type", "value":"application/json"}], "url": "{{account_url}}/api/transactions", "body":{"mode": "raw", "raw": "{\"accountId\": 1, \"amount\": -575}"}}},
+      {"name": "Withdrawal without balance", "request": {"method": "POST", "header": [{"key":"Content-Type", "value":"application/json"}], "url": "{{account_url}}/api/transactions", "body":{"mode": "raw", "raw": "{\"accountId\": 1, \"amount\": -99999}"}}},
+      {"name": "Get all transactions", "request": {"method": "GET", "header": [], "url": "{{account_url}}/api/transactions"}},
+      {"name": "Get transaction by id", "request": {"method": "GET", "header": [], "url": "{{account_url}}/api/transactions/1"}},
+      {"name": "Update last transaction", "request": {"method": "PUT", "header": [{"key":"Content-Type", "value":"application/json"}], "url": "{{account_url}}/api/transactions/2", "body":{"mode": "raw", "raw": "{\"accountId\": 1, \"amount\": -500}"}}},
+      {"name": "Delete last transaction", "request": {"method": "DELETE", "header": [], "url": "{{account_url}}/api/transactions/2"}},
+      {"name": "Delete account", "request": {"method": "DELETE", "header": [], "url": "{{account_url}}/api/accounts/2"}},
+      {"name": "Account statement report", "request": {"method": "GET", "header": [], "url": "{{account_url}}/api/accounts/1/report?dateTransactionStart=2026-01-01&dateTransactionEnd=2026-21-31"}}
+    ]}
+  ]
+}
